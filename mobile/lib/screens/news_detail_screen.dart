@@ -30,10 +30,10 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F7F6),
+      backgroundColor: const Color(0xFFEDF4FA),
       appBar: AppBar(
         title: const Text('Haber Detayı'),
-        backgroundColor: const Color(0xFF073B4C),
+        backgroundColor: const Color(0xFF092F4F),
         foregroundColor: Colors.white,
       ),
       body: FutureBuilder<News>(

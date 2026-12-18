@@ -29,7 +29,7 @@ class _PharmaciesScreenState extends State<PharmaciesScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2F7F6),
+    backgroundColor: const Color(0xFFEDF4FA),
     appBar: sectionAppBar(context, 'Nöbetçi Eczaneler'),
     body: AsyncListView<Pharmacy>(
       future: _future,
@@ -144,7 +144,7 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2F7F6),
+    backgroundColor: const Color(0xFFEDF4FA),
     appBar: sectionAppBar(context, 'Acil Numaralar'),
     body: AsyncListView<EmergencyContact>(
       future: _future,
@@ -240,8 +240,19 @@ class _EarthquakesScreenState extends State<EarthquakesScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2F7F6),
-    appBar: sectionAppBar(context, 'Deprem Bilgileri'),
+    backgroundColor: const Color(0xFFEDF4FA),
+    appBar: sectionAppBar(
+      context,
+      'Son 20 Deprem',
+      actions: const [
+        Padding(
+          padding: EdgeInsets.only(right: 16),
+          child: Center(
+            child: Text('AFAD', style: TextStyle(fontWeight: FontWeight.w800)),
+          ),
+        ),
+      ],
+    ),
     body: AsyncListView<Earthquake>(
       future: _future,
       emptyMessage: 'Deprem kaydı bulunamadı.',
@@ -254,98 +265,286 @@ class _EarthquakesScreenState extends State<EarthquakesScreen> {
           'tr',
         ).format(earthquake.occurrenceTime.toLocal());
         return Card(
-          child: Padding(
-            padding: const EdgeInsets.all(15),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 58,
-                  padding: const EdgeInsets.symmetric(vertical: 11),
-                  decoration: BoxDecoration(
-                    color:
-                        strong
-                            ? const Color(0xFFFFE9E9)
-                            : const Color(0xFFEAF3FF),
-                    borderRadius: BorderRadius.circular(13),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder:
+                        (_) =>
+                            EarthquakeDetailScreen(earthquakeId: earthquake.id),
                   ),
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.waves_rounded,
-                        size: 18,
-                        color:
-                            strong ? Colors.redAccent : const Color(0xFF176B88),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        earthquake.magnitude.toStringAsFixed(1),
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
+                ),
+            child: Padding(
+              padding: const EdgeInsets.all(15),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 58,
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    decoration: BoxDecoration(
+                      color:
+                          strong
+                              ? const Color(0xFFFFE9E9)
+                              : const Color(0xFFEAF3FF),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.waves_rounded,
+                          size: 18,
                           color:
                               strong
                                   ? Colors.redAccent
                                   : const Color(0xFF176B88),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 13),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        earthquake.location,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          height: 1.3,
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      Text(
-                        date,
-                        style: const TextStyle(
-                          color: Color(0xFF5B707A),
-                          fontSize: 12,
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Row(
-                        children: [
-                          Text(
-                            'Derinlik: ${earthquake.depth.toStringAsFixed(1)} km',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFF5B707A),
-                            ),
+                        const SizedBox(height: 4),
+                        Text(
+                          earthquake.magnitude.toStringAsFixed(1),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color:
+                                strong
+                                    ? Colors.redAccent
+                                    : const Color(0xFF176B88),
                           ),
-                          if (earthquake.source?.isNotEmpty ?? false) ...[
-                            const SizedBox(width: 10),
-                            Flexible(
-                              child: Text(
-                                earthquake.source!,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF147D9A),
-                                  fontWeight: FontWeight.w700,
-                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 13),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          earthquake.location,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            height: 1.3,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          date,
+                          style: const TextStyle(
+                            color: Color(0xFF5B707A),
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Row(
+                          children: [
+                            Text(
+                              'Derinlik: ${earthquake.depth.toStringAsFixed(1)} km',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF5B707A),
                               ),
                             ),
+                            if (earthquake.source?.isNotEmpty ?? false) ...[
+                              const SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  earthquake.source!,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xFF147D9A),
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
       },
+    ),
+  );
+}
+
+class EarthquakeDetailScreen extends StatefulWidget {
+  final int earthquakeId;
+
+  const EarthquakeDetailScreen({super.key, required this.earthquakeId});
+
+  @override
+  State<EarthquakeDetailScreen> createState() => _EarthquakeDetailScreenState();
+}
+
+class _EarthquakeDetailScreenState extends State<EarthquakeDetailScreen> {
+  final _api = ApiService();
+  late Future<Earthquake> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _api.getEarthquakeById(widget.earthquakeId);
+  }
+
+  void _retry() => setState(() {
+    _future = _api.getEarthquakeById(widget.earthquakeId);
+  });
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFFEDF4FA),
+    appBar: sectionAppBar(context, 'Deprem Ayrıntısı'),
+    body: FutureBuilder<Earthquake>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError || !snapshot.hasData) {
+          final message =
+              snapshot.hasError
+                  ? snapshot.error.toString().replaceFirst('Exception: ', '')
+                  : 'Deprem kaydı bulunamadı.';
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.cloud_off_rounded, size: 48),
+                  const SizedBox(height: 12),
+                  Text(message, textAlign: TextAlign.center),
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                    onPressed: _retry,
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Yeniden dene'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        final quake = snapshot.data!;
+        final date = DateFormat(
+          'dd MMMM yyyy · HH:mm:ss',
+          'tr',
+        ).format(quake.occurrenceTime.toLocal());
+        final strong = quake.magnitude >= 3.5;
+        return ListView(
+          padding: const EdgeInsets.all(18),
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.waves_rounded,
+                      size: 42,
+                      color:
+                          strong ? Colors.redAccent : const Color(0xFF176B88),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      quake.magnitude.toStringAsFixed(1),
+                      style: TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w900,
+                        color:
+                            strong ? Colors.redAccent : const Color(0xFF176B88),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      quake.location,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Card(
+              child: Column(
+                children: [
+                  _EarthquakeDetailRow(
+                    icon: Icons.schedule,
+                    label: 'Tarih ve saat',
+                    value: date,
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  _EarthquakeDetailRow(
+                    icon: Icons.south,
+                    label: 'Derinlik',
+                    value: '${quake.depth.toStringAsFixed(1)} km',
+                  ),
+                  if (quake.source?.isNotEmpty ?? false) ...[
+                    const Divider(height: 1, indent: 56),
+                    _EarthquakeDetailRow(
+                      icon: Icons.public,
+                      label: 'Kaynak',
+                      value: quake.source!,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.all(14),
+              child: Text(
+                'Kaynak: AFAD Deprem Dairesi Başkanlığı.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Color(0xFF5B707A), fontSize: 12),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+class _EarthquakeDetailRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  const _EarthquakeDetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+    child: Row(
+      children: [
+        Icon(icon, color: const Color(0xFF147D9A), size: 20),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(label, style: const TextStyle(color: Color(0xFF5B707A))),
+        ),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -375,7 +574,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2F7F6),
+    backgroundColor: const Color(0xFFEDF4FA),
     appBar: sectionAppBar(context, 'Bandırma Hava Durumu'),
     body: FutureBuilder<WeatherSnapshot>(
       future: _future,
@@ -417,7 +616,10 @@ class _WeatherScreenState extends State<WeatherScreen> {
           );
         }
         final weather = snapshot.data!;
-        final condition = _weatherCondition(weather.weatherCode);
+        final conditionIcon = _openWeatherIcon(
+          weather.weatherCode,
+          isDay: weather.isDay,
+        );
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -425,7 +627,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF147D9A), Color(0xFF65B8C8)],
+                  colors: [Color(0xFF092F4F), Color(0xFF087EBA)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -446,7 +648,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   const SizedBox(height: 20),
                   Row(
                     children: [
-                      Icon(condition.$2, size: 58, color: Colors.white),
+                      Icon(conditionIcon, size: 58, color: Colors.white),
                       const SizedBox(width: 14),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -461,7 +663,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
                             ),
                           ),
                           Text(
-                            condition.$1,
+                            weather.condition,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 15,
@@ -511,7 +713,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
             ),
             const SizedBox(height: 10),
             ...weather.forecast.map((day) {
-              final dayCondition = _weatherCondition(day.weatherCode);
+              final dayIcon = _openWeatherIcon(day.weatherCode, isDay: true);
               return Card(
                 margin: const EdgeInsets.only(bottom: 8),
                 child: Padding(
@@ -522,12 +724,26 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          DateFormat('EEEE, d MMM', 'tr').format(day.date),
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              DateFormat('EEEE, d MMM', 'tr').format(day.date),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              day.condition,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF71869A),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      Icon(dayCondition.$2, color: const Color(0xFF147D9A)),
+                      Icon(dayIcon, color: const Color(0xFF087EBA)),
                       const SizedBox(width: 10),
                       Text(
                         '${day.minimum.round()}°',
@@ -546,7 +762,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
             const Padding(
               padding: EdgeInsets.only(top: 8),
               child: Text(
-                'Kaynak: Open-Meteo · Tahmin verisidir.',
+                'Kaynak: OpenWeather · Bandırma, Balıkesir',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.blueGrey, fontSize: 11),
               ),
@@ -604,18 +820,15 @@ class _StatusChip extends StatelessWidget {
   );
 }
 
-(String, IconData) _weatherCondition(int code) {
-  if (code == 0) return ('Açık', Icons.wb_sunny_rounded);
-  if (code <= 3) return ('Parçalı bulutlu', Icons.cloud_rounded);
-  if (code == 45 || code == 48) return ('Sisli', Icons.foggy);
-  if (code >= 51 && code <= 67 || code >= 80 && code <= 82) {
-    return ('Yağmurlu', Icons.umbrella_rounded);
-  }
-  if (code >= 71 && code <= 77 || code >= 85 && code <= 86) {
-    return ('Karlı', Icons.ac_unit_rounded);
-  }
-  if (code >= 95) {
-    return ('Gök gürültülü', Icons.thunderstorm_rounded);
-  }
-  return ('Bulutlu', Icons.cloud_rounded);
+IconData _openWeatherIcon(int code, {required bool isDay}) {
+  if (code >= 200 && code < 300) return Icons.thunderstorm_rounded;
+  if (code >= 300 && code < 400) return Icons.grain_rounded;
+  if (code >= 500 && code < 600) return Icons.umbrella_rounded;
+  if (code >= 600 && code < 700) return Icons.ac_unit_rounded;
+  if (code >= 700 && code < 800) return Icons.foggy;
+  if (code == 800)
+    return isDay ? Icons.wb_sunny_rounded : Icons.nightlight_round;
+  if (code == 801) return Icons.cloud_queue_rounded;
+  if (code >= 802) return Icons.cloud_rounded;
+  return Icons.wb_cloudy_rounded;
 }

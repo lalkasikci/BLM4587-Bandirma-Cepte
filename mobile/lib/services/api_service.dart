@@ -196,6 +196,20 @@ class ApiService {
     }
   }
 
+  /// GET /api/transit/bus-lines — live Bandırma Ulaşım timetables via BLM4581.
+  Future<List<TransitRoute>> getTransitRoutes() async {
+    final response = await http
+        .get(Uri.parse('$_baseUrl/api/transit/bus-lines'))
+        .timeout(const Duration(seconds: 25));
+    if (response.statusCode != 200) {
+      throw Exception(_responseError(response, 'Otobüs saatleri alınamadı'));
+    }
+    final data = jsonDecode(response.body) as List<dynamic>;
+    return data
+        .map((item) => TransitRoute.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<void> createBusLine(BusLine line, {required String token}) async {
     final response = await http
         .post(
@@ -408,34 +422,71 @@ class ApiService {
 
   Future<List<Earthquake>> getEarthquakes() async {
     final response = await http
-        .get(Uri.parse('$_baseUrl/api/earthquakes'))
+        .get(
+          Uri.https(
+            'servisnet.afad.gov.tr',
+            '/apigateway/deprem/apiv2/event/filter',
+            {
+              'lat': '40.352',
+              'lon': '27.976',
+              'maxrad': '150000',
+              'limit': '20',
+              'orderby': 'timedesc',
+            },
+          ),
+        )
         .timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) {
-      throw Exception('Deprem verileri alınamadı: ${response.statusCode}');
+      throw Exception('AFAD deprem verileri alınamadı: ${response.statusCode}');
     }
     final data = jsonDecode(response.body) as List<dynamic>;
     return data
-        .map((item) => Earthquake.fromJson(item as Map<String, dynamic>))
+        .map((item) => Earthquake.fromAfadJson(item as Map<String, dynamic>))
         .toList();
   }
 
-  /// Backend'de hava durumu uç noktası olmadığı için Bandırma koordinatlarıyla Open-Meteo kullanılır.
-  Future<WeatherSnapshot> getWeather() async {
-    final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
-      'latitude': '40.352',
-      'longitude': '27.976',
-      'current':
-          'temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m',
-      'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
-      'forecast_days': '5',
-      'timezone': 'Europe/Istanbul',
-    });
-    final response = await http.get(uri).timeout(const Duration(seconds: 12));
-    if (response.statusCode != 200) {
-      throw Exception('Hava durumu alınamadı: ${response.statusCode}');
+  /// AFAD event-service eventid filtresiyle deprem ayrıntısını getirir.
+  Future<Earthquake> getEarthquakeById(int id) async {
+    final response = await http
+        .get(
+          Uri.https(
+            'servisnet.afad.gov.tr',
+            '/apigateway/deprem/apiv2/event/filter',
+            {'eventid': '$id'},
+          ),
+        )
+        .timeout(const Duration(seconds: 10));
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body) as List<dynamic>;
+      if (data.isNotEmpty) {
+        return Earthquake.fromAfadJson(data.first as Map<String, dynamic>);
+      }
+      throw Exception('Deprem kaydı bulunamadı.');
     }
-    return WeatherSnapshot.fromJson(
-      jsonDecode(response.body) as Map<String, dynamic>,
-    );
+    if (response.statusCode == 404) throw Exception('Deprem kaydı bulunamadı.');
+    throw Exception('Deprem ayrıntısı alınamadı: ${response.statusCode}');
+  }
+
+  /// Reads current conditions and the 5-day OpenWeather forecast through BLM4581.
+  Future<WeatherSnapshot> getWeather() async {
+    final responses = await Future.wait([
+      http
+          .get(Uri.parse('$_baseUrl/api/weather/current'))
+          .timeout(const Duration(seconds: 15)),
+      http
+          .get(Uri.parse('$_baseUrl/api/weather/forecast'))
+          .timeout(const Duration(seconds: 20)),
+    ]);
+    if (responses[0].statusCode != 200) {
+      throw Exception(
+        _responseError(responses[0], 'Anlık hava durumu alınamadı'),
+      );
+    }
+    if (responses[1].statusCode != 200) {
+      throw Exception(_responseError(responses[1], 'Hava tahmini alınamadı'));
+    }
+    final current = jsonDecode(responses[0].body) as Map<String, dynamic>;
+    final forecast = jsonDecode(responses[1].body) as List<dynamic>;
+    return WeatherSnapshot.fromApiJson(current, forecast);
   }
 }

@@ -72,11 +72,7 @@ GoRouter createRouter(AuthService authService) {
         path: '/login',
         builder: (_, __) => LoginScreen(authService: authService),
       ),
-      GoRoute(
-        path: '/admin-login',
-        builder:
-            (_, __) => LoginScreen(authService: authService, adminOnly: true),
-      ),
+      GoRoute(path: '/admin-login', redirect: (_, __) => '/login'),
     ],
     errorBuilder:
         (context, state) => Scaffold(
@@ -86,7 +82,7 @@ GoRouter createRouter(AuthService authService) {
 }
 
 String? _adminRedirect(AuthService authService) {
-  if (!authService.isLoggedIn) return '/admin-login';
+  if (!authService.isLoggedIn) return '/login';
   if (!authService.isAdmin) return '/';
   return null;
 }

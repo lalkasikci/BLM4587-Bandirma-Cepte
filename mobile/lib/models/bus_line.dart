@@ -78,3 +78,51 @@ class BusLine {
             .toList(),
   );
 }
+
+/// Live departure data supplied by the BLM4581 backend's Bandırma Ulaşım proxy.
+class TransitRoute {
+  final String lineNumber;
+  final String name;
+  final String sourceUrl;
+  final List<TransitDepartureGroup> schedules;
+
+  const TransitRoute({
+    required this.lineNumber,
+    required this.name,
+    required this.sourceUrl,
+    required this.schedules,
+  });
+
+  factory TransitRoute.fromJson(Map<String, dynamic> json) => TransitRoute(
+    lineNumber: json['lineNumber'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    sourceUrl: json['sourceUrl'] as String? ?? '',
+    schedules:
+        (json['schedules'] as List<dynamic>? ?? [])
+            .map(
+              (item) =>
+                  TransitDepartureGroup.fromJson(item as Map<String, dynamic>),
+            )
+            .toList(),
+  );
+}
+
+class TransitDepartureGroup {
+  final String dayType;
+  final String direction;
+  final List<String> times;
+
+  const TransitDepartureGroup({
+    required this.dayType,
+    required this.direction,
+    required this.times,
+  });
+
+  factory TransitDepartureGroup.fromJson(
+    Map<String, dynamic> json,
+  ) => TransitDepartureGroup(
+    dayType: json['dayType'] as String? ?? '',
+    direction: json['direction'] as String? ?? '',
+    times: (json['times'] as List<dynamic>? ?? []).whereType<String>().toList(),
+  );
+}

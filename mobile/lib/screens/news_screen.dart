@@ -15,14 +15,14 @@ class NewsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2F7F6),
+    backgroundColor: const Color(0xFFEDF4FA),
     appBar: sectionAppBar(
       context,
       'Haberler',
       actions: [
         if (!authService.isLoggedIn)
           IconButton(
-            tooltip: 'Yönetici girişi',
+            tooltip: 'Giriş yap',
             onPressed: () => context.push('/login'),
             icon: const Icon(Icons.login_rounded),
           ),
@@ -308,61 +308,8 @@ class _MunicipalNewsCard extends StatelessWidget {
       onTap:
           () => showDialog<void>(
             context: context,
-            builder:
-                (context) => AlertDialog(
-                  title: Text(item.title),
-                  content: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          item.source,
-                          style: const TextStyle(
-                            color: Color(0xFF147D9A),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        if (item.summary?.isNotEmpty ?? false) ...[
-                          const SizedBox(height: 12),
-                          Text(item.summary!),
-                        ],
-                        if (item.url.isNotEmpty) ...[
-                          const SizedBox(height: 14),
-                          const Text(
-                            'Haber bağlantısı',
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          SelectableText(item.url),
-                        ],
-                      ],
-                    ),
-                  ),
-                  actions: [
-                    if (item.url.isNotEmpty)
-                      TextButton.icon(
-                        onPressed: () async {
-                          await Clipboard.setData(
-                            ClipboardData(text: item.url),
-                          );
-                          if (context.mounted) Navigator.pop(context);
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Haber bağlantısı kopyalandı.'),
-                              ),
-                            );
-                          }
-                        },
-                        icon: const Icon(Icons.copy),
-                        label: const Text('Bağlantıyı kopyala'),
-                      ),
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Kapat'),
-                    ),
-                  ],
-                ),
+            barrierColor: const Color(0x99051C30),
+            builder: (context) => _NewsSummaryDialog(item: item),
           ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -423,6 +370,241 @@ class _MunicipalNewsCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _NewsSummaryDialog extends StatelessWidget {
+  final MunicipalNews item;
+  const _NewsSummaryDialog({required this.item});
+
+  @override
+  Widget build(BuildContext context) => Dialog(
+    backgroundColor: Colors.transparent,
+    insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: Container(
+        color: Colors.white,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: 460,
+            maxHeight: MediaQuery.sizeOf(context).height * .82,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(22, 20, 16, 20),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFF092F4F), Color(0xFF087EBA)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: const Color(0x337DE3F2),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: Color(0xFF9CEAF3),
+                        size: 25,
+                      ),
+                    ),
+                    const SizedBox(width: 13),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'HABER ÖZETİ',
+                            style: TextStyle(
+                              color: Color(0xFF9CEAF3),
+                              fontSize: 10,
+                              letterSpacing: 1.3,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Bandırma’dan güncel',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Kapat',
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEAF5FC),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.rss_feed_rounded,
+                              size: 15,
+                              color: Color(0xFF087EBA),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              item.source,
+                              style: const TextStyle(
+                                color: Color(0xFF075E91),
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        item.title,
+                        style: const TextStyle(
+                          color: Color(0xFF123B5A),
+                          fontSize: 22,
+                          height: 1.22,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      Container(
+                        width: 42,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF36B9D5),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'KISA ÖZET',
+                        style: TextStyle(
+                          color: Color(0xFF668197),
+                          fontSize: 10,
+                          letterSpacing: 1.1,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        item.summary?.trim().isNotEmpty == true
+                            ? item.summary!.trim()
+                            : 'Bu haber için henüz bir özet paylaşılmamış.',
+                        style: const TextStyle(
+                          color: Color(0xFF344F62),
+                          fontSize: 15,
+                          height: 1.6,
+                        ),
+                      ),
+                      if (item.url.isNotEmpty) ...[
+                        const SizedBox(height: 20),
+                        Container(
+                          padding: const EdgeInsets.all(13),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF1F7FB),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: const Color(0xFFE0ECF4)),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.link_rounded,
+                                color: Color(0xFF087EBA),
+                                size: 19,
+                              ),
+                              const SizedBox(width: 9),
+                              Expanded(
+                                child: Text(
+                                  item.url,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Color(0xFF547083),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+                child: Row(
+                  children: [
+                    if (item.url.isNotEmpty)
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            await Clipboard.setData(
+                              ClipboardData(text: item.url),
+                            );
+                            if (context.mounted) Navigator.pop(context);
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Haber bağlantısı kopyalandı.'),
+                                ),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.copy_rounded, size: 18),
+                          label: const Text('Bağlantıyı kopyala'),
+                        ),
+                      ),
+                    if (item.url.isNotEmpty) const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Tamam'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ),

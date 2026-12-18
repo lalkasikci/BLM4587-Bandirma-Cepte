@@ -12,7 +12,7 @@ class AuthResponse {
     required this.role,
   });
 
-  bool get isAdmin => role == 'Admin';
+  bool get isAdmin => role.trim().toLowerCase() == 'admin';
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) {
     return AuthResponse(

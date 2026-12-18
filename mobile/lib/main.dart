@@ -32,22 +32,27 @@ class BandirmaCepteApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF087E8B),
+          seedColor: const Color(0xFF1479B8),
           brightness: Brightness.light,
         ),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF2F7F6),
+        scaffoldBackgroundColor: const Color(0xFFEDF4FA),
         appBarTheme: const AppBarTheme(
           centerTitle: false,
           elevation: 0,
-          backgroundColor: Color(0xFF073B4C),
+          backgroundColor: Color(0xFF092F4F),
           foregroundColor: Colors.white,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+          ),
         ),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFD8F0E9),
-          elevation: 8,
-          height: 72,
+          backgroundColor: const Color(0xFFFCFCFA),
+          indicatorColor: const Color(0xFFD9EEFB),
+          elevation: 0,
+          height: 68,
           labelTextStyle: WidgetStateProperty.resolveWith(
             (states) => TextStyle(
               fontSize: 12,
@@ -57,27 +62,28 @@ class BandirmaCepteApp extends StatelessWidget {
                       : FontWeight.w500,
               color:
                   states.contains(WidgetState.selected)
-                      ? const Color(0xFF087E8B)
-                      : const Color(0xFF72838D),
+                      ? const Color(0xFF087EBA)
+                      : const Color(0xFF778A9B),
             ),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0xFFF6FAF9),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+          fillColor: const Color(0xFFF8FBFE),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFD9E7E5)),
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: Color(0xFFD7E4EF)),
           ),
         ),
         cardTheme: CardThemeData(
           color: Colors.white,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(20)),
+            side: BorderSide(color: Color(0xFFE0EAF1)),
+            borderRadius: BorderRadius.all(Radius.circular(22)),
           ),
-          elevation: 1,
+          elevation: 0,
           margin: EdgeInsets.zero,
         ),
       ),

@@ -4,12 +4,7 @@ import '../services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   final AuthService authService;
-  final bool adminOnly;
-  const LoginScreen({
-    super.key,
-    required this.authService,
-    this.adminOnly = false,
-  });
+  const LoginScreen({super.key, required this.authService});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -62,17 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
           _usernameCtrl.text.trim(),
           _passwordCtrl.text,
         );
-        if (widget.adminOnly && !auth.isAdmin) {
-          await widget.authService.logout();
-          if (mounted) {
-            setState(
-              () =>
-                  _errorMessage =
-                      'Bu giriş yalnızca yönetici hesaplarına açıktır.',
-            );
-          }
-          return;
-        }
         if (mounted) context.go(auth.isAdmin ? '/admin' : '/');
       }
     } catch (error) {
@@ -89,21 +73,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final title =
-        widget.adminOnly
-            ? 'Yönetici Girişi'
-            : _isRegistering
-            ? 'Hesap Oluştur'
-            : 'Giriş Yap';
+    final title = _isRegistering ? 'Hesap Oluştur' : 'Giriş Yap';
     return Scaffold(
-      backgroundColor:
-          widget.adminOnly ? const Color(0xFF0C2038) : const Color(0xFFF5F7FA),
+      backgroundColor: const Color(0xFFEDF4FA),
       appBar: AppBar(
         title: Text(title),
-        backgroundColor:
-            widget.adminOnly
-                ? const Color(0xFF0C2038)
-                : const Color(0xFF1F3864),
+        backgroundColor: const Color(0xFF092F4F),
         foregroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -127,34 +102,22 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     CircleAvatar(
                       radius: 36,
-                      backgroundColor:
-                          widget.adminOnly
-                              ? const Color(0xFFE6B85C)
-                              : const Color(0xFFEAF3FF),
+                      backgroundColor: const Color(0xFFD9EEFB),
                       child: Icon(
-                        widget.adminOnly
-                            ? Icons.admin_panel_settings_rounded
-                            : Icons.location_city,
+                        Icons.location_city,
                         size: 38,
                         color: const Color(0xFF123B5D),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      widget.adminOnly ? 'Yönetim Merkezi' : 'Bandırma Cepte',
+                      'Bandırma Cepte',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF1F3864),
                       ),
                     ),
-                    if (widget.adminOnly) ...[
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Yetkili personel girişi',
-                        style: TextStyle(color: Color(0xFF60758A)),
-                      ),
-                    ],
                     const SizedBox(height: 24),
                     TextFormField(
                       controller: _usernameCtrl,
@@ -246,7 +209,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: ElevatedButton(
                         onPressed: _loading ? null : _submit,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1F3864),
+                          backgroundColor: const Color(0xFF087EBA),
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -270,37 +233,21 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                       ),
                     ),
-                    if (!widget.adminOnly)
-                      TextButton(
-                        onPressed:
-                            _loading
-                                ? null
-                                : () => setState(() {
-                                  _isRegistering = !_isRegistering;
-                                  _errorMessage = null;
-                                  _formKey.currentState?.reset();
-                                }),
-                        child: Text(
-                          _isRegistering
-                              ? 'Zaten hesabın var mı? Giriş yap'
-                              : 'Hesabın yok mu? Hesap oluştur',
-                        ),
+                    TextButton(
+                      onPressed:
+                          _loading
+                              ? null
+                              : () => setState(() {
+                                _isRegistering = !_isRegistering;
+                                _errorMessage = null;
+                                _formKey.currentState?.reset();
+                              }),
+                      child: Text(
+                        _isRegistering
+                            ? 'Zaten hesabın var mı? Giriş yap'
+                            : 'Hesabın yok mu? Hesap oluştur',
                       ),
-                    if (!widget.adminOnly && !_isRegistering)
-                      TextButton.icon(
-                        onPressed:
-                            _loading ? null : () => context.go('/admin-login'),
-                        icon: const Icon(
-                          Icons.admin_panel_settings_outlined,
-                          size: 18,
-                        ),
-                        label: const Text('Yönetici girişi'),
-                      ),
-                    if (widget.adminOnly)
-                      TextButton(
-                        onPressed: _loading ? null : () => context.go('/login'),
-                        child: const Text('Kullanıcı girişine dön'),
-                      ),
+                    ),
                   ],
                 ),
               ),

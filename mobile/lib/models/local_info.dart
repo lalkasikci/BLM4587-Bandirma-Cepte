@@ -90,6 +90,22 @@ class Earthquake {
         DateTime.now(),
     source: json['source'] as String?,
   );
+
+  factory Earthquake.fromAfadJson(Map<String, dynamic> json) {
+    final dateValue = json['date'] as String? ?? '';
+    final utcDate =
+        RegExp(r'(Z|[+-]\d{2}:?\d{2})$').hasMatch(dateValue)
+            ? dateValue
+            : '${dateValue}Z';
+    return Earthquake(
+      id: int.tryParse('${json['eventID'] ?? ''}') ?? 0,
+      magnitude: double.tryParse('${json['magnitude'] ?? ''}') ?? 0,
+      location: json['location'] as String? ?? '',
+      depth: double.tryParse('${json['depth'] ?? ''}') ?? 0,
+      occurrenceTime: DateTime.tryParse(utcDate) ?? DateTime.now().toUtc(),
+      source: 'AFAD',
+    );
+  }
 }
 
 class DailyForecast {
@@ -97,12 +113,14 @@ class DailyForecast {
   final double minimum;
   final double maximum;
   final int weatherCode;
+  final String condition;
 
   const DailyForecast({
     required this.date,
     required this.minimum,
     required this.maximum,
     required this.weatherCode,
+    required this.condition,
   });
 }
 
@@ -113,6 +131,8 @@ class WeatherSnapshot {
   final double windSpeed;
   final int weatherCode;
   final bool isDay;
+  final String condition;
+  final DateTime observedAt;
   final List<DailyForecast> forecast;
 
   const WeatherSnapshot({
@@ -122,32 +142,52 @@ class WeatherSnapshot {
     required this.windSpeed,
     required this.weatherCode,
     required this.isDay,
+    required this.condition,
+    required this.observedAt,
     required this.forecast,
   });
 
-  factory WeatherSnapshot.fromJson(Map<String, dynamic> json) {
-    final current = json['current'] as Map<String, dynamic>;
-    final daily = json['daily'] as Map<String, dynamic>;
-    final dates = daily['time'] as List<dynamic>;
-    final minimums = daily['temperature_2m_min'] as List<dynamic>;
-    final maximums = daily['temperature_2m_max'] as List<dynamic>;
-    final codes = daily['weather_code'] as List<dynamic>;
+  factory WeatherSnapshot.fromApiJson(
+    Map<String, dynamic> current,
+    List<dynamic> daily,
+  ) {
+    dynamic field(Map<String, dynamic> json, String camel, String pascal) =>
+        json[camel] ?? json[pascal];
     return WeatherSnapshot(
-      temperature: (current['temperature_2m'] as num).toDouble(),
-      apparentTemperature: (current['apparent_temperature'] as num).toDouble(),
-      humidity: (current['relative_humidity_2m'] as num).round(),
-      windSpeed: (current['wind_speed_10m'] as num).toDouble(),
-      weatherCode: (current['weather_code'] as num).toInt(),
-      isDay: (current['is_day'] as num).toInt() == 1,
-      forecast: List.generate(
-        dates.length,
-        (index) => DailyForecast(
-          date: DateTime.parse(dates[index] as String),
-          minimum: (minimums[index] as num).toDouble(),
-          maximum: (maximums[index] as num).toDouble(),
-          weatherCode: (codes[index] as num).toInt(),
-        ),
-      ),
+      temperature:
+          (field(current, 'temperature', 'Temperature') as num).toDouble(),
+      apparentTemperature:
+          (field(current, 'feelsLike', 'FeelsLike') as num).toDouble(),
+      humidity: (field(current, 'humidity', 'Humidity') as num).round(),
+      windSpeed: (field(current, 'windSpeed', 'WindSpeed') as num).toDouble(),
+      weatherCode:
+          (field(current, 'weatherCode', 'WeatherCode') as num).toInt(),
+      isDay: field(current, 'isDay', 'IsDay') as bool? ?? true,
+      condition:
+          field(current, 'condition', 'Condition') as String? ?? 'Hava durumu',
+      observedAt:
+          DateTime.tryParse(
+            field(current, 'observedAtUtc', 'ObservedAtUtc') as String? ?? '',
+          )?.toLocal() ??
+          DateTime.now(),
+      forecast:
+          daily.map((item) {
+            final json = item as Map<String, dynamic>;
+            return DailyForecast(
+              date: DateTime.parse(field(json, 'date', 'Date') as String),
+              minimum:
+                  (field(json, 'minTemperature', 'MinTemperature') as num)
+                      .toDouble(),
+              maximum:
+                  (field(json, 'maxTemperature', 'MaxTemperature') as num)
+                      .toDouble(),
+              weatherCode:
+                  (field(json, 'weatherCode', 'WeatherCode') as num).toInt(),
+              condition:
+                  field(json, 'condition', 'Condition') as String? ??
+                  'Hava durumu',
+            );
+          }).toList(),
     );
   }
 }

@@ -12,34 +12,34 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   static const _shortcuts = [
-    (Icons.newspaper_rounded, 'Yerel haberler', '/news', Color(0xFFE4F3F0)),
+    (Icons.newspaper_rounded, 'Yerel haberler', '/news', Color(0xFFDCEFFF)),
     (
       Icons.directions_bus_rounded,
       'Otobüs saatleri',
       '/bus-lines',
-      Color(0xFFE1F4ED),
+      Color(0xFFDDF3FA),
     ),
     (
       Icons.local_pharmacy_rounded,
       'Nöbetçi eczane',
       '/pharmacies',
-      Color(0xFFFFF1E8),
+      Color(0xFFE2EDFF),
     ),
     (
       Icons.emergency_rounded,
       'Acil numaralar',
       '/emergency',
-      Color(0xFFFFECEC),
+      Color(0xFFDDF0FA),
     ),
-    (Icons.cloud_rounded, 'Hava durumu', '/weather', Color(0xFFEAF6FB)),
-    (Icons.vibration_rounded, 'Depremler', '/earthquakes', Color(0xFFF2EEFA)),
+    (Icons.cloud_rounded, 'Hava durumu', '/weather', Color(0xFFDCEFFF)),
+    (Icons.vibration_rounded, 'Depremler', '/earthquakes', Color(0xFFE3EBFF)),
   ];
 
   @override
   Widget build(BuildContext context) {
     final authService = widget.authService;
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F7F6),
+      backgroundColor: const Color(0xFFEDF4FA),
       appBar: AppBar(
         title: Row(
           children: [
@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        backgroundColor: const Color(0xFF073B4C),
+        backgroundColor: const Color(0xFF092F4F),
         foregroundColor: Colors.white,
         actions: [
           if (authService.isLoggedIn)
@@ -111,15 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.person_outline),
-                        title: Text('Kullanıcı girişi'),
-                      ),
-                    ),
-                    PopupMenuItem(
-                      value: '/admin-login',
-                      child: ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: Icon(Icons.admin_panel_settings_outlined),
-                        title: Text('Yönetici girişi'),
+                        title: Text('Giriş yap'),
                       ),
                     ),
                   ],
@@ -127,157 +119,159 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
         children: [
           Container(
-            padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(30),
               gradient: const LinearGradient(
                 colors: [
-                  Color(0xFF073B4C),
-                  Color(0xFF087E8B),
-                  Color(0xFF20A39E),
+                  Color(0xFF082F50),
+                  Color(0xFF075E91),
+                  Color(0xFF138DB4),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(13),
-                      child: Image.asset(
-                        'assets/bandirma_cepte_icon.png',
-                        width: 66,
-                        height: 82,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Text(
-                        'BANDIRMA’DAN\nHABERDAR OL',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          letterSpacing: 1,
-                          fontWeight: FontWeight.w800,
-                          height: 1.45,
-                        ),
-                      ),
-                    ),
-                  ],
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x332D77A8),
+                  blurRadius: 26,
+                  offset: Offset(0, 12),
                 ),
-                const SizedBox(height: 16),
-                const Text(
-                  'Şehrin cebinizde.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    height: 1.12,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Bandırma’ya dair güncel bilgiye kolayca ulaşın.',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: .84),
-                    fontSize: 14,
-                  ),
-                ),
-                if (authService.isAdmin) ...[
-                  const SizedBox(height: 14),
-                  const Chip(
-                    avatar: Icon(Icons.admin_panel_settings, size: 18),
-                    label: Text('Yönetici oturumu açık'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    onPressed: () => context.push('/admin'),
-                    icon: const Icon(Icons.admin_panel_settings),
-                    label: const Text('Yönetim panelini aç'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white70),
-                    ),
-                  ),
-                ],
               ],
             ),
-          ),
-          if (!authService.isLoggedIn) ...[
-            const SizedBox(height: 14),
-            Material(
-              color: const Color(0xFF102B49),
-              borderRadius: BorderRadius.circular(18),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(18),
-                onTap: () => context.push('/admin-login'),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: const Color(0x33E6B85C),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Icon(
-                          Icons.admin_panel_settings_rounded,
-                          color: Color(0xFFE6B85C),
-                        ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: -64,
+                    right: -36,
+                    child: Container(
+                      width: 190,
+                      height: 190,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Color(0x3379DDF3), width: 24),
                       ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(
-                              'Yönetici misiniz?',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
+                            Container(
+                              width: 54,
+                              height: 54,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF36B9D5),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: const Icon(
+                                Icons.waves_rounded,
+                                color: Color(0xFF082F50),
+                                size: 30,
                               ),
                             ),
-                            SizedBox(height: 3),
-                            Text(
-                              'Yönetim paneline giriş yapın',
-                              style: TextStyle(
-                                color: Color(0xFFD9E6ED),
-                                fontSize: 12,
+                            const SizedBox(width: 14),
+                            const Expanded(
+                              child: Text(
+                                'BANDIRMA · BALIKESİR\nŞEHRİNİ KEŞFET',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  letterSpacing: 1,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.45,
+                                ),
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      const Icon(
-                        Icons.arrow_forward_rounded,
-                        color: Colors.white,
-                      ),
-                    ],
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Bandırma\nhep yanında.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 31,
+                            height: 1.12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Bandırma’ya dair güncel bilgiye kolayca ulaşın.',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: .84),
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 17),
+                        FilledButton.icon(
+                          onPressed: () => context.go('/news'),
+                          icon: const Icon(Icons.explore_rounded, size: 19),
+                          label: const Text('Şehri keşfet'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFFB8F0F1),
+                            foregroundColor: const Color(0xFF083B5B),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 17,
+                              vertical: 12,
+                            ),
+                            shape: const StadiumBorder(),
+                          ),
+                        ),
+                        if (authService.isAdmin) ...[
+                          const SizedBox(height: 14),
+                          const Chip(
+                            avatar: Icon(Icons.admin_panel_settings, size: 18),
+                            label: Text('Yönetici oturumu açık'),
+                          ),
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            onPressed: () => context.push('/admin'),
+                            icon: const Icon(Icons.admin_panel_settings),
+                            label: const Text('Yönetim panelini aç'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white70),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 28),
+          const Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Şehrinde neler oluyor?',
+                  style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF123B5A),
                   ),
                 ),
               ),
-            ),
-          ],
-          const SizedBox(height: 26),
-          const Text(
-            'Hızlı erişim',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF18364B),
-            ),
+              Icon(Icons.grid_view_rounded, color: Color(0xFF188AB5)),
+            ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 5),
+          const Text(
+            'Günlük bilgilere kolayca ulaş.',
+            style: TextStyle(color: Color(0xFF71869A)),
+          ),
+          const SizedBox(height: 15),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -286,48 +280,84 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 1.25,
+              childAspectRatio: 1.06,
             ),
             itemBuilder: (context, index) {
               final item = _shortcuts[index];
               return Material(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(24),
+                elevation: 2,
+                shadowColor: const Color(0x140B4D78),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(24),
                   onTap: () => context.go(item.$3),
-                  child: Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: Stack(
                       children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: item.$4,
-                            borderRadius: BorderRadius.circular(13),
+                        Positioned(
+                          right: -23,
+                          top: -25,
+                          child: Container(
+                            width: 96,
+                            height: 96,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: item.$4.withValues(alpha: .72),
+                            ),
                           ),
-                          child: Icon(item.$1, color: const Color(0xFF176B88)),
                         ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                item.$2,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13,
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                width: 49,
+                                height: 49,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [item.$4, Colors.white],
+                                  ),
+                                  borderRadius: BorderRadius.circular(17),
+                                ),
+                                child: Icon(
+                                  item.$1,
+                                  color: const Color(0xFF087EBA),
+                                  size: 25,
                                 ),
                               ),
-                            ),
-                            const Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 17,
-                              color: Color(0xFF78909C),
-                            ),
-                          ],
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      item.$2,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 14,
+                                        color: Color(0xFF123B5A),
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 28,
+                                    height: 28,
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFEAF5FC),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 15,
+                                      color: Color(0xFF087EBA),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -335,34 +365,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               );
             },
-          ),
-          const SizedBox(height: 18),
-          Card(
-            color: const Color(0xFFEAF5F7),
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => context.go('/bus-lines'),
-              child: const Padding(
-                padding: EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(Icons.schedule_rounded, color: Color(0xFF147D9A)),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        'Otobüs seferlerini görüntüle',
-                        style: TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                    Icon(Icons.chevron_right),
-                  ],
-                ),
-              ),
-            ),
           ),
         ],
       ),
