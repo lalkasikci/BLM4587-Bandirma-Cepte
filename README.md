@@ -8,7 +8,7 @@
 > 4. Hafta Videosu: https://drive.google.com/file/d/1WdWvgWXyqSgj-TS0i0bXmxLtrATVjjnf/view?usp=sharing
 > 5. Hafta Videosu: https://drive.google.com/file/d/1uQl4WG9JR5O1zXWQIvdLjUg4huNwkki-/view?usp=sharing
 > 6. Hafta Videosu: https://drive.google.com/file/d/13-rsDayGcVUEjPNEkbyQPZsDmC9Ou6MY/view?usp=sharing
-> 7. Hafta Videosu:
+> 7. Hafta Videosu: https://drive.google.com/file/d/117DEzLVOp9_NuZbrMsY8uD7rqn9c7K9J/view?usp=sharing
 Bandırma sakinlerinin, öğrencilerin ve ziyaretçilerin **yerel bilgilere tek bir uygulamadan** ulaşmasını sağlayan Android mobil uygulaması.
 
 ---
